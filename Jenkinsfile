@@ -29,5 +29,20 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy to Target') {
+            steps {
+                sshagent(credentials: ['target-ssh']) {
+                    sh '''
+                        ssh -o StrictHostKeyChecking=yes laborant@target \
+                            'mkdir -p /opt/myapp'
+
+                        scp -r -o StrictHostKeyChecking=yes \
+                            index.js package.json package-lock.json node_modules \
+                            laborant@target:/opt/myapp/
+                    '''
+                }
+            }
+        }
     }
 }
