@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -18,6 +19,14 @@ pipeline {
         stage('Unit Test') {
             steps {
                 sh 'npm test'
+            }
+        }
+
+        stage('Test SSH Connection') {
+            steps {
+                sshagent(credentials: ['target-ssh']) {
+                    sh 'ssh -o StrictHostKeyChecking=yes laborant@target hostname'
+                }
             }
         }
     }
