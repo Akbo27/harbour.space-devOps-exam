@@ -30,6 +30,14 @@ pipeline {
             }
         }
 
+        stage('Test Docker SSH Connection') {
+            steps {
+                sshagent(credentials: ['docker-ssh']) {
+                    sh 'ssh -o StrictHostKeyChecking=yes laborant@docker hostname'
+        }
+    }
+}
+
         stage('Deploy to Target') {
             steps {
                 sshagent(credentials: ['target-ssh']) {
